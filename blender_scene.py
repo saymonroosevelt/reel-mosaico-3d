@@ -27,7 +27,7 @@ bpy.context.object.data.materials.append(mat('chao',(0.015,0.015,0.03),metal=0.7
 img_path=os.path.join(OUT,'ref.jpg')
 open(img_path,'wb').write(base64.b64decode(REF_B64))
 bpy.ops.mesh.primitive_plane_add(size=1,location=(0,0.35,0))
-face=bpy.context.object; face.scale=(1.95,2.35,1); face.rotation_euler=(math.radians(90),0,0)
+face=bpy.context.object; face.scale=(2.6,3.1,1); face.rotation_euler=(math.radians(90),0,0)
 fm=bpy.data.materials.new('rosto'); fm.use_nodes=True
 nt=fm.node_tree; bsdf=nt.nodes['Principled BSDF']; bsdf.inputs['Roughness'].default_value=0.35
 tex=nt.nodes.new('ShaderNodeTexImage'); tex.image=bpy.data.images.load(img_path)
@@ -63,8 +63,8 @@ cam=bpy.context.object; scene.camera=cam; cam.data.lens=50
 def look_at(obj,target):
     from mathutils import Vector
     d=Vector(target)-obj.location; obj.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
-cam.location=(2.0,-11,1.0); look_at(cam,(0,0,0)); cam.keyframe_insert('location',frame=1); cam.keyframe_insert('rotation_euler',frame=1)
-cam.location=(0.8,-9.0,0.3); look_at(cam,(0,0,0)); cam.keyframe_insert('location',frame=TIMELINE); cam.keyframe_insert('rotation_euler',frame=TIMELINE)
+cam.location=(1.6,-8.5,0.8); look_at(cam,(0,0,0)); cam.keyframe_insert('location',frame=1); cam.keyframe_insert('rotation_euler',frame=1)
+cam.location=(0.5,-7.0,0.2); look_at(cam,(0,0,0)); cam.keyframe_insert('location',frame=TIMELINE); cam.keyframe_insert('rotation_euler',frame=TIMELINE)
 for i,o in enumerate(slices):
     t=(i/(NS-1))**1.35; f0=12+int((TIMELINE-42)*t)
     o.keyframe_insert('location',frame=max(1,f0)); o.keyframe_insert('rotation_euler',frame=max(1,f0))
