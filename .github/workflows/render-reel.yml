@@ -1,0 +1,27 @@
+name: Render Reel Mosaico 3D
+on:
+  workflow_dispatch:
+    inputs:
+      resolucao: {description: 'Largura (540 teste, 1080 final)', default: '540'}
+      frames: {description: 'Frames (90 = 3s a 30fps)', default: '90'}
+  schedule:
+    - cron: '0 12 * * *'
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Blender + FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg
+          blender --version | head -1
+      - name: Renderizar (CPU headless)
+        run: |
+          mkdir -p frames
+          time blender -b --python blender_scene.py -- "$PWD/frames" "${{ inputs.resolucao || 540 }}" "${{ inputs.frames || 90 }}"
+      - name: Finalizar com FFmpeg
+        run: ffmpeg -y -framerate 30 -i frames/frame_%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p reel-mosaico.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: reel-mosaico, path: reel-mosaico.mp4}
