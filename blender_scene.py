@@ -7,13 +7,13 @@ STILLS=(NFRAMES==3); TIMELINE=180 if STILLS else NFRAMES
 random.seed(9)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
-scene.render.engine='CYCLES'; scene.cycles.samples=64; scene.cycles.device='CPU'; scene.cycles.use_denoising=True
+scene.render.engine='CYCLES'; scene.cycles.samples=32; scene.cycles.device='CPU'; scene.cycles.use_denoising=True
 scene.render.resolution_x=RES; scene.render.resolution_y=int(RES*16/9); scene.render.fps=30
 scene.frame_start=1; scene.frame_end=TIMELINE
 scene.render.filepath=os.path.join(OUT,'frame_'); scene.render.image_settings.file_format='PNG'
 scene.view_settings.view_transform='Filmic'; scene.view_settings.look='High Contrast'
 world=bpy.data.worlds.new('W'); scene.world=world; world.use_nodes=True
-world.node_tree.nodes['Background'].inputs[0].default_value=(0.004,0.004,0.012,1)
+world.node_tree.nodes['Background'].inputs[0].default_value=(0.02,0.02,0.05,1)
 def mat(name,color,metal=0,rough=0.3,emit=None,es=0):
     m=bpy.data.materials.new(name); m.use_nodes=True
     b=m.node_tree.nodes['Principled BSDF']
@@ -27,12 +27,12 @@ bpy.context.object.data.materials.append(mat('chao',(0.015,0.015,0.03),metal=0.7
 img_path=os.path.join(OUT,'ref.jpg')
 open(img_path,'wb').write(base64.b64decode(REF_B64))
 bpy.ops.mesh.primitive_plane_add(size=1,location=(0,0.35,0))
-face=bpy.context.object; face.scale=(2.6,3.1,1); face.rotation_euler=(math.radians(90),0,0)
+face=bpy.context.object; face.scale=(3.4,4.0,1); face.rotation_euler=(math.radians(90),0,0)
 fm=bpy.data.materials.new('rosto'); fm.use_nodes=True
 nt=fm.node_tree; bsdf=nt.nodes['Principled BSDF']; bsdf.inputs['Roughness'].default_value=0.35
 tex=nt.nodes.new('ShaderNodeTexImage'); tex.image=bpy.data.images.load(img_path)
 nt.links.new(tex.outputs['Color'],bsdf.inputs['Base Color'])
-nt.links.new(tex.outputs['Color'],bsdf.inputs['Emission Color']); bsdf.inputs['Emission Strength'].default_value=0.55
+nt.links.new(tex.outputs['Color'],bsdf.inputs['Emission Color']); bsdf.inputs['Emission Strength'].default_value=0.9
 face.data.materials.append(fm)
 # bloco solido em fatias de obsidiana cobrindo o rosto
 slices=[]; NS=14
