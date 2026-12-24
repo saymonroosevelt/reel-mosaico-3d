@@ -52,11 +52,11 @@ covers=[]
 for r in range(ROWS):
     z=((ROWS-1)/2-r)*0.26
     bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-0.56,z))
-    o=bpy.context.object; o.scale=(1.86,0.06,0.125)
+    o=bpy.context.object; o.scale=(1.86,0.06,0.145)
     o.data.materials.append(mat(f'capa{r}',(0.92,0.88,0.82),rough=0.5,sss=0.4)); covers.append(o)
 # lamina realista
-bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-0.72,2.8))
-blade=bpy.context.object; blade.scale=(2.3,0.018,0.42); blade.rotation_euler=(math.radians(8),0,0)
+bpy.ops.mesh.primitive_cube_add(size=1,location=(0,-0.95,2.8))
+blade=bpy.context.object; blade.scale=(2.3,0.03,0.55); blade.rotation_euler=(math.radians(8),0,0)
 blade.data.materials.append(mat('lamina',(0.9,0.92,0.95),metal=1,rough=0.08))
 bev=blade.modifiers.new('bev','BEVEL'); bev.width=0.01; bev.segments=3
 # particulas (esferinhas que caem nos cortes)
@@ -76,8 +76,8 @@ cam=bpy.context.object; scene.camera=cam; cam.data.lens=55
 def look_at(obj,target):
     from mathutils import Vector
     d=Vector(target)-obj.location; obj.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
-cam.location=(2.8,-8,1.4); look_at(cam,(0,0,0)); cam.keyframe_insert('location',frame=1); cam.keyframe_insert('rotation_euler',frame=1)
-cam.location=(1.2,-5.6,0.4); look_at(cam,(0,0,0)); cam.keyframe_insert('location',frame=TIMELINE); cam.keyframe_insert('rotation_euler',frame=TIMELINE)
+cam.location=(2.4,-9.5,1.6); look_at(cam,(0,0,0)); cam.keyframe_insert('location',frame=1); cam.keyframe_insert('rotation_euler',frame=1)
+cam.location=(1.0,-7.2,0.6); look_at(cam,(0,0,0)); cam.keyframe_insert('location',frame=TIMELINE); cam.keyframe_insert('rotation_euler',frame=TIMELINE)
 # animacao cortes com aceleracao progressiva
 for r,cover in enumerate(covers):
     t=(r/(ROWS-1))**1.5; f0=10+int((TIMELINE-30)*t)
